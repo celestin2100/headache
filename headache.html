@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Self-care tips and science-backed foods to relieve headaches naturally">
+    <meta name="keywords" content="headache, migraine, foods, self-care, natural remedy">
+    <meta name="author" content="HeadacheHelper">
+    <title>Headache Relief Hub | heart.html</title>
+    <style>
+        :root{
+            --accent:#00c2a9;
+            --bg:#f8f9fa;
+            --text:#333;
+        }
+        *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Arial,sans-serif}
+        body{background:var(--bg);color:var(--text);line-height:1.6}
+        header{background:linear-gradient(135deg,var(--accent),#008675);color:#fff;padding:1rem 1rem 4rem;text-align:center}
+        header h1{font-size:2.2rem;margin-bottom:.5rem}
+        nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1);z-index:10}
+        nav ul{display:flex;flex-wrap:wrap;justify-content:center;list-style:none;padding:.5rem}
+        nav li{margin:.25rem .5rem}
+        nav a{color:var(--accent);text-decoration:none;font-weight:600;padding:.5rem .75rem;border-radius:4px;transition:.3s}
+        nav a:hover,nav a:focus{background:var(--accent);color:#fff}
+        main{max-width:900px;margin:-2rem auto 2rem;padding:0 1rem}
+        section{background:#fff;margin-bottom:1.5rem;padding:1.5rem;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+        h2{color:var(--accent);margin-bottom:1rem}
+        p{margin-bottom:1rem}
+        details summary{cursor:pointer;font-weight:600;margin-bottom:.5rem}
+        .foods{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+        .food-card img{width:100%;border-radius:6px}
+        .food-card h3{font-size:1.1rem;margin:.5rem 0}
+        .modal{display:none;position:fixed;z-index:100;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,.6)}
+        .modal-content{background:#fff;margin:10% auto;padding:1rem;border-radius:8px;max-width:400px;text-align:center}
+        .close{color:#aaa;float:right;font-size:1.5rem;font-weight:bold;cursor:pointer}
+        .close:hover{color:#000}
+        footer{background:#eee;text-align:center;padding:1rem;font-size:.9rem;color:#666}
+        @media(max-width:480px){
+            header h1{font-size:1.8rem}
+            nav ul{flex-direction:column;align-items:center}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Headache Relief Hub</h1>
+    <p>Evidence-based tips & foods to treat headaches at home</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#tips">Tips</a></li>
+        <li><a href="#foods">Foods</a></li>
+        <li><a href="#tracker">Tracker</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section id="tips">
+        <h2>Self-Care Tips for Quick Relief</h2>
+        <details>
+            <summary>1. Hydration first</summary>
+            <p>Dehydration is a top trigger. Drink 500 ml water slowly. Add a pinch of salt and squeeze of lemon for electrolytes.</p>
+        </details>
+        <details>
+            <summary>2. Cold or Warm Compress</summary>
+            <p>Migraines often respond to cold packs on temples; tension headaches prefer warm compresses on neck/shoulders. Switch every 15 min.</p>
+        </details>
+        <details>
+            <summary>3. 20-Minute Power Nap</summary>
+            <p>Dark, quiet room + eye mask = faster melatonin release. Set a timer to avoid grogginess.</p>
+        </details>
+        <details>
+            <summary>4. Acupressure point “LI-4”</summary>
+            <p>Press the fleshy web between thumb and index finger with thumb of opposite hand for 1-2 min, repeat 3× on each hand.</p>
+        </details>
+        <details>
+            <summary>5. Screen break routine</summary>
+            <p>Every 20 min look 20 ft away for 20 sec; reduces eye strain and tension build-up.</p>
+        </details>
+    </section>
+
+    <section id="foods">
+        <h2>Foods & Vegetables That Fight Headaches</h2>
+        <p>They work by reducing inflammation, balancing blood sugar, or relaxing blood vessels. Click any card for quick recipes.</p>
+        <div class="foods">
+            <article class="food-card" onclick="openModal('ginger')">
+                <img src="https://i.pinimg.com/1200x/3d/65/4f/3d654f7be12ab0ca026e62214dcb3fca.jpg" alt="Fresh ginger">
+                <h3>Ginger</h3>
+                <p>Contains gingerols which inhibit prostaglandins—chemicals that trigger inflammation.</p>
+            </article>
+
+            <article class="food-card" onclick="openModal('spinach')">
+                <img src="https://i.pinimg.com/1200x/10/53/39/105339ed6593d8bbfb27d3dad8ef671e.jpg" alt="Spinach leaves">
+                <h3>Spinach</h3>
+                <p>Rich in magnesium; deficiency is linked to migraines. One cup = 40 % daily need.</p>
+            </article>
+
+            <article class="food-card" onclick="openModal('watermelon')">
+                <img src="https://i.pinimg.com/736x/bd/25/07/bd2507eef8fda01f9fb7544a10861509.jpg" alt="Watermelon slices">
+                <h3>Watermelon</h3>
+                <p>92 % water plus potassium and lycopene—triple-action against dehydration & inflammation.</p>
+            </article>
+
+            <article class="food-card" onclick="openModal('almonds')">
+                <img src="https://i.pinimg.com/1200x/0a/4b/a5/0a4ba523615f0e0aea59630dc115af5c.jpg" alt="Almonds">
+                <h3>Almonds</h3>
+                <p>Provide riboflavin (B2) shown in clinical trials to cut migraine frequency by 30 %.</p>
+            </article>
+
+            <article class="food-card" onclick="openModal('peppermint')">
+                <img src="https://i.pinimg.com/1200x/06/cc/a2/06cca2362b5fddc7f9babca5438b7174.jpg" alt="Peppermint leaves">
+                <h3>Peppermint</h3>
+                <p>Menthol relaxes cranial arteries; inhaling steam or drinking tea eases sinus pressure.</p>
+            </article>
+
+            <article class="food-card" onclick="openModal('avocado')">
+                <img src="https://i.pinimg.com/736x/fa/67/6a/fa676acbe9fb332c392dc44eb652c2c1.jpg" alt="Avocado half">
+                <h3>Avocado</h3>
+                <p>Packed with monounsaturated fats and potassium, stabilizing blood sugar & blood pressure.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="tracker">
+        <h2>Interactive Headache Tracker</h2>
+        <p>Use the form below to log symptoms and identify patterns.</p>
+        <form id="trackerForm">
+            <label>Date:
+                <input type="date" id="date" required>
+            </label><br><br>
+            <label>Pain scale (1-10):
+                <input type="range" min="1" max="10" id="scale" oninput="scaleOut*value==this*value"> <output id="scaleOut">5</output>
+            </label><br><br>
+            <label>Triggers (comma separated):
+                <input type="text" id="triggers" placeholder="e.g. coffee, late sleep">
+            </label><br><br>
+            <button type="submit">Save Entry</button>
+        </form>
+        <h3>Your Log</h3>
+        <ul id="logList"></ul>
+    </section>
+</main>
+
+<!-- Modals for recipes -->
+<div id="gingerModal" class="modal">
+    <div class="modal-content"><span class="close" onclick="closeModal('ginger')">&times;</span>
+        <h3>Ginger Tea Recipe</h3>
+        <p>1* Slice 2 cm fresh ginger<br>2* Boil 250 ml water, simmer 5 min<br>3* Add honey & lemon to taste<br>4* Sip slowly</p>
+    </div>
+</div>
+<div id="spinachModal" class="modal">
+    <div class="modal-content"><span class="close" onclick="closeModal('spinach')">&times;</span>
+        <h3>Magnesium Smoothie</h3>
+        <p>1 cup spinach, 1 banana, 1 cup almond milk, 1 tsp chia seeds → blend until smooth.</p>
+    </div>
+</div>
+<div id="watermelonModal" class="modal">
+    <div class="modal-content"><span class="close" onclick="closeModal('watermelon')">&times;</span>
+        <h3>Hydrating Slush</h3>
+        <p>Freeze watermelon cubes, then blend with mint leaves and a splash of lime.</p>
+    </div>
+</div>
+<div id="almondsModal" class="modal">
+    <div class="modal-content"><span class="close" onclick="closeModal('almonds')">&times;</span>
+        <h3>Trail Mix Snack</h3>
+        <p>Mix ¼ cup almonds, ¼ cup pumpkin seeds, ¼ cup dried cranberries—perfect magnesium-B2 combo.</p>
+    </div>
+</div>
+<div id="peppermintModal" class="modal">
+    <div class="modal-content"><span class="close" onclick="closeModal('peppermint')">&times;</span>
+        <h3>Peppermint Inhalation</h3>
+        <p>Add 3 drops peppermint oil to bowl of hot water, cover head with towel, inhale 5 min.</p>
+    </div>
+</div>
+<div id="avocadoModal" class="modal">
+    <div class="modal-content"><span class="close" onclick="closeModal('avocado')">&times;</span>
+        <h3>Avocado Toast</h3>
+        <p>Mash ½ avocado on whole-grain toast, sprinkle with chia seeds and pink salt—balanced blood sugar breakfast.</p>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Headache Relief Hub * Built with love for self-care * All images from Unsplash
+</footer>
+
+<script>
+    // Modal helpers
+    function openModal(item){
+        document*getElementById(item+'Modal')*style*display=='block';
+    }
+    function closeModal(item){
+        document*getElementById(item+'Modal')*style*display=='none';
+    }
+    window.onclick=function(e){
+        if(e.target.className==='modal') e.target.style.display='none';
+    }
+
+    // Tracker logic
+    const form=document*getElementById('trackerForm');
+    const list=document*getElementById('logList');
+    const entries=JSON.parse(localStorage.getItem('headLog')||'[]');
+    renderEntries();
+
+    form*addEventListener('submit',e=>{
+        e*preventDefault();
+        const entry={
+            date:form*date*value,
+            scale:form*scale*value,
+            triggers:form*triggers*value
+        };
+        entries*unshift(entry);
+        localStorage*setItem('headLog',JSON*stringify(entries));
+        renderEntries();
+        form*reset();
+    });
+
+    function renderEntries(){
+        list*innerHTML=='';
+        entries*forEach(e=>{
+            const li=document*createElement('li');
+            li*textContent==`${e*date} | Pain: ${e*scale}/10 | Triggers: ${e*triggers}`;
+            list*appendChild(li);
+        });
+    }
+</script>
+</body>
+</html>
